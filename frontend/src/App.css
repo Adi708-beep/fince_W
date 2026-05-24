@@ -1,0 +1,428 @@
+/* Prevent horizontal scrolling - CRITICAL */
+html {
+  width: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+body {
+  width: 100%;
+  overflow-x: hidden !important;
+}
+
+#root {
+  width: 100%;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Universal box-sizing */
+* {
+  box-sizing: border-box;
+}
+
+/* Main layout containers */
+main {
+  overflow-x: hidden;
+  width: 100%;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Sidebar */
+aside,
+.sidebar {
+  flex-shrink: 0;
+  overflow-x: hidden;
+}
+
+/* Flex containers - critical for preventing overflow */
+.flex {
+  overflow-x: hidden !important;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Tailwind h-screen with overflow-hidden */
+.h-screen {
+  overflow-x: hidden !important;
+}
+
+/* Flex-1 with min-width for flex items */
+.flex-1 {
+  min-width: 0 !important;
+  overflow-x: hidden !important;
+}
+
+/* Remove horizontal scrolling from specific problematic containers */
+.flex {
+  overflow-x: hidden;
+}
+
+/* Charts - allow them to size properly without max-width constraint */
+.recharts-wrapper,
+.chart-container,
+svg[class*="recharts"] {
+  overflow-x: hidden !important;
+}
+
+/* Ensure ResponsiveContainer can calculate width properly */
+[class*="ResponsiveContainer"],
+.responsive-container {
+  overflow-x: hidden !important;
+  width: 100%;
+}
+
+/* Cards and sections */
+.card,
+.section,
+.container,
+.dashboard-card {
+  overflow-x: hidden;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Navbar and header */
+nav,
+header,
+.navbar,
+.header {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* Page wrapper */
+.page-wrapper,
+.layout-wrapper,
+.content-wrapper {
+  width: 100%;
+  overflow-x: hidden;
+  display: flex;
+}
+
+/* Modals and dialogs */
+.modal,
+.dialog,
+.modal-content {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* Tables */
+table,
+.table-container {
+  overflow-x: auto;
+}
+
+/* Forms and inputs */
+form,
+.form-group {
+  overflow-x: hidden;
+}
+
+/* Prevent body/html from having horizontal scrollbar */
+html, body {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* Grid containers - prevent overflow */
+.grid {
+  overflow-x: hidden !important;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Tailwind flex utilities - ensure they don't overflow */
+.flex-1 {
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+/* ===== MOBILE OPTIMIZATION ===== */
+
+/* Mobile-first responsive sidebar */
+@media (max-width: 768px) {
+  /* Sidebar hidden on mobile - handled in index.css */
+}
+
+/* Mobile Dashboard Layout */
+@media (max-width: 768px) {
+  /* Reduce padding on mobile */
+  main {
+    padding: 12px !important;
+  }
+
+  /* Stack cards vertically on mobile */
+  .grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .grid.grid-cols-2,
+  .grid.grid-cols-3,
+  .grid.grid-cols-4 {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Welcome banner - stack on mobile */
+  .flex.flex-col.md\:flex-row {
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+
+  /* Font sizes on mobile */
+  h1 {
+    font-size: 1.25rem !important;
+  }
+
+  h2 {
+    font-size: 1.1rem !important;
+  }
+
+  h3 {
+    font-size: 0.95rem !important;
+  }
+
+  p {
+    font-size: 0.85rem !important;
+  }
+
+  /* Button sizing for touch */
+  button {
+    min-height: 44px !important;
+    padding: 10px 12px !important;
+  }
+
+  /* Spacing improvements */
+  .gap-4 {
+    gap: 12px !important;
+  }
+
+  .gap-5 {
+    gap: 12px !important;
+  }
+
+  .gap-6 {
+    gap: 14px !important;
+  }
+
+  .gap-8 {
+    gap: 16px !important;
+  }
+
+  .mb-4 {
+    margin-bottom: 8px !important;
+  }
+
+  .mb-6 {
+    margin-bottom: 12px !important;
+  }
+
+  .mb-8 {
+    margin-bottom: 14px !important;
+  }
+
+  .p-5 {
+    padding: 12px !important;
+  }
+
+  .p-6 {
+    padding: 12px !important;
+  }
+
+  /* Card sizing */
+  .dash-card {
+    padding: 12px !important;
+  }
+
+  /* Chart containers */
+  .recharts-wrapper {
+    max-width: 100% !important;
+    height: 200px !important;
+  }
+
+  /* Input fields */
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+    min-height: 44px !important;
+    padding: 10px 12px !important;
+  }
+
+  /* Modal adjustments */
+  .modal,
+  .dialog {
+    width: 95vw !important;
+    max-height: 90vh !important;
+  }
+
+  /* Reduce icon sizes slightly */
+  svg {
+    max-width: 20px !important;
+    max-height: 20px !important;
+  }
+
+  /* Flex row to column on mobile */
+  .flex.flex-row {
+    flex-direction: column !important;
+  }
+
+  /* Responsive grid cols */
+  .md\:grid-cols-2 {
+    grid-template-columns: 1fr !important;
+  }
+
+  .lg\:grid-cols-4 {
+    grid-template-columns: 1fr !important;
+  }
+
+  .lg\:grid-cols-\[2fr_1fr\] {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Adjust text for mobile readability */
+  .text-xs {
+    font-size: 0.7rem !important;
+  }
+
+  .text-sm {
+    font-size: 0.8rem !important;
+  }
+
+  .text-base {
+    font-size: 0.9rem !important;
+  }
+
+  .text-lg {
+    font-size: 1rem !important;
+  }
+
+  .text-2xl {
+    font-size: 1.25rem !important;
+  }
+
+  /* Table responsiveness */
+  table {
+    font-size: 0.75rem !important;
+  }
+
+  td, th {
+    padding: 6px 4px !important;
+  }
+
+  /* Scroll behavior */
+  * {
+    scroll-behavior: smooth;
+  }
+
+  /* Touch-friendly link sizing */
+  a, button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* Better form layout on mobile */
+  .flex.gap-4 {
+    flex-direction: column;
+    gap: 12px !important;
+  }
+
+  /* Notification dropdown */
+  .absolute.right-0 {
+    right: 0 !important;
+    left: auto !important;
+  }
+}
+
+/* Small phones (< 380px) */
+@media (max-width: 380px) {
+  main {
+    padding: 8px !important;
+  }
+
+  .dash-card {
+    padding: 10px !important;
+  }
+
+  h1 {
+    font-size: 1.1rem !important;
+  }
+
+  button {
+    padding: 8px 10px !important;
+  }
+}
+
+/* Landscape mobile (< 600px height) */
+@media (max-height: 600px) and (max-width: 768px) {
+  main {
+    max-height: 100vh;
+    overflow-y: auto;
+  }
+
+  .dash-card {
+    padding: 10px !important;
+  }
+
+  h1 {
+    margin-bottom: 4px !important;
+  }
+
+  .mb-8 {
+    margin-bottom: 8px !important;
+  }
+
+  button {
+    padding: 8px 10px !important;
+  }
+}
+
+/* Tablet (> 768px and < 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  aside {
+    width: 70px !important;
+  }
+
+  main {
+    padding: 12px !important;
+  }
+
+  .dash-card {
+    padding: 14px !important;
+  }
+
+  .grid.grid-cols-4 {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  .lg\:grid-cols-\[2fr_1fr\] {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Desktop (> 1024px) */
+@media (min-width: 1025px) {
+  aside {
+    width: 80px;
+  }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+  button,
+  a,
+  input,
+  select {
+    min-height: 44px !important;
+    min-width: 44px !important;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
